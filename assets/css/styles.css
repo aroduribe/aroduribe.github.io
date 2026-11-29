@@ -189,7 +189,9 @@ a { color: inherit; text-decoration: none; }
    page into sideways scroll. Columns live here, not inline, so the media
    query can override them. */
 #filmDiary { grid-template-columns: repeat(2, 1fr); }
-@media (width <= 560px) {
+/* max-width, not range syntax: Safari before 16.4 ignores `width <=` and
+   would drop these phone fixes, which no longer have !important backups. */
+@media (max-width: 560px) {
   #filmDiary { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -203,7 +205,7 @@ a { color: inherit; text-decoration: none; }
 /* Narrow screens: ten shrunken covers would be too small to read, so show
    five. > :nth-child counts the <a> wrappers books.js adds around linked
    covers, not just bare spines. */
-@media (width <= 480px) {
+@media (max-width: 480px) {
   #bookShelf { padding-inline: 20px 0; }
   #bookShelf .book-spine { flex-basis: 74px; }
   /* Still !important: linked covers carry an inline display:contents. */
